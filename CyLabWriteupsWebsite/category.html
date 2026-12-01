@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>picoCTF Category - Zack Crawford</title>
-<meta name="description" content="picoCTF challenges in one category, by difficulty, with Zack Crawford's write-ups.">
+<title>CyLab Academy Category - Zack Crawford</title>
+<meta name="description" content="CyLab Security Academy challenges in one category, by difficulty, with Zack Crawford's write-ups.">
 <link rel="icon" href="/MainPortfolioPage/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://zackcrawford.com/picoctf/category">
+<link rel="canonical" href="https://zackcrawford.com/ctf/category">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zack Crawford">
-<meta property="og:title" content="picoCTF Category - Zack Crawford">
-<meta property="og:description" content="picoCTF challenges in one category, by difficulty, with Zack Crawford's write-ups.">
-<meta property="og:url" content="https://zackcrawford.com/picoctf/category">
+<meta property="og:title" content="CyLab Academy Category - Zack Crawford">
+<meta property="og:description" content="CyLab Security Academy challenges in one category, by difficulty, with Zack Crawford's write-ups.">
+<meta property="og:url" content="https://zackcrawford.com/ctf/category">
 <meta property="og:image" content="https://zackcrawford.com/MainPortfolioPage/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/picoctf/css/pico.css?v=20261108v">
-<link rel="stylesheet" href="/picoctf/css/catview.css?v=20261108v">
+<link rel="stylesheet" href="/ctf/css/writeups.css?v=20261201a">
+<link rel="stylesheet" href="/ctf/css/catview.css?v=20261201a">
 <script>
   (function () {
     var d = document.documentElement;
@@ -57,13 +57,13 @@ html.rm .vignette{display:none}
 #scene.is-ready{opacity:1}
 </style>
 <!-- browsers that support it load these pages in the background on hover -->
-<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/picoctf/solve*"}, "eagerness": "moderate"}]}</script>
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/ctf/solve*"}, "eagerness": "moderate"}]}</script>
 <!-- loaded before the body so pages draw complete on their first frame -->
-<script src="/picoctf/data/picoctf-data.js?v=20261108v"></script>
-<script src="/picoctf/js/render.js?v=20261115a"></script>
-<script src="/picoctf/js/catview.js?v=20261108v"></script>
+<script src="/ctf/data/writeups-data.js?v=20261201a"></script>
+<script src="/ctf/js/render.js?v=20261201a"></script>
+<script src="/ctf/js/catview.js?v=20261201a"></script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin="anonymous">
-<link rel="modulepreload" href="/picoctf/js/particles.js?v=20261108v">
+<link rel="modulepreload" href="/ctf/js/particles.js?v=20261201a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +82,7 @@ html.rm .vignette{display:none}
 <nav class="nav" aria-label="Primary">
   <a href="/">Portfolio</a>
   <span class="rule" aria-hidden="true"></span>
-  <a href="/picoctf" aria-current="page">picoCTF</a>
+  <a href="/ctf" aria-current="page">CyLab<span class="nav-long"> Academy</span></a>
   <span class="rule" aria-hidden="true"></span>
   <a href="/#contact">Contact</a>
 </nav>
@@ -118,7 +118,7 @@ html.rm .vignette{display:none}
 </footer>
 </div>
 
-<script src="/picoctf/js/palette.js?v=20261108v"></script>
+<script src="/ctf/js/palette.js?v=20261201a"></script>
 <script>
 (() => {
 "use strict";
@@ -130,7 +130,7 @@ const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(",
 
 const view = createCategoryView(document.getElementById("app"), {
   onChange(category, difficulty, k) {
-    document.title = `${category} - picoCTF Solves`;
+    document.title = `${category} - CyLab Academy Solves`;
     document.querySelector('link[rel="canonical"]').href = `https://zackcrawford.com${categoryUrl(category)}`;
     history.replaceState(null, "", categoryUrl(category, difficulty));
     // site-wide glows take the category's colour
@@ -139,8 +139,8 @@ const view = createCategoryView(document.getElementById("app"), {
     if (typeof setRail === "function" && railLinks) setRail(k);
   },
   onExit(category) {
-    try { sessionStorage.setItem("pico-zoomout", categorySlug(category)); } catch (e) { /* private mode */ }
-    location.href = "/picoctf#" + categorySlug(category);
+    try { sessionStorage.setItem("ctf-zoomout", categorySlug(category)); } catch (e) { /* private mode */ }
+    location.href = "/ctf#" + categorySlug(category);
   },
 });
 /* ---------- navigator: switch categories without leaving ---------- */
@@ -219,8 +219,8 @@ const state = { time: 0, x: 0, y: 0, scale: INSIDE, dim: 1, mouseX: 0, mouseY: 0
 let cloud = null;
 view.show(params.get("c") || "", params.get("d"));
 try {
-  if (sessionStorage.getItem("pico-from-solve") === "1") {
-    sessionStorage.removeItem("pico-from-solve");
+  if (sessionStorage.getItem("ctf-from-solve") === "1") {
+    sessionStorage.removeItem("ctf-from-solve");
     document.body.classList.add("from-solve");
     // with page morphing the card already flew back into place; otherwise zoom the page in
     if (!("CSSViewTransitionRule" in window)) document.querySelector(".page .inner").classList.add("back-in");
@@ -237,7 +237,7 @@ addEventListener("pointermove", (e) => {
 document.documentElement.addEventListener("pointerleave", () => { state.pointerX = state.pointerY = undefined; });
 
 if (!reduced && category) {
-  const startParticles = () => import("/picoctf/js/particles.js?v=20261108v")
+  const startParticles = () => import("/ctf/js/particles.js?v=20261201a")
     .then((m) => m.createParticles(document.getElementById("scene"), {
       shapes: cats.map((x) => CATEGORY_SHAPE[x] || "core"),
       tints: cats.map((x) => CATEGORY_COLOR[x]),

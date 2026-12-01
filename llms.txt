@@ -20,7 +20,7 @@
 ## Projects
 
 - [Album Reviews](https://zackcrawford.com/albums): a static album-review site with search, stats, and an RSS feed, built on a custom Python pipeline for scoring, cover art, and newsletters.
-- [picoCTF Solves](https://zackcrawford.com/picoctf): documented picoCTF challenge solutions focused on reasoning and methodology.
+- [CyLab Academy Solves](https://zackcrawford.com/ctf): documented CyLab Security Academy challenge solutions focused on reasoning and methodology.
 - Minecraft mod (in progress, not hosted): immersive horror gameplay with custom entities and loot tables.
 - Planned labs (in progress, not yet published): SOC Automation Lab, Cloud Security Lab, Phishing Analysis Lab, Active Directory Lab, SIEM Detection Lab.
 - [Other projects](https://github.com/ZackCrawford): smaller builds, scripts, and experiments on GitHub.

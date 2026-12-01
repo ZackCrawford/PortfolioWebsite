@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>picoCTF Solves - Zack Crawford</title>
-<meta name="description" content="Zack Crawford's picoCTF challenge write-ups, browsable by category and difficulty.">
+<title>CyLab Academy Solves - Zack Crawford</title>
+<meta name="description" content="Zack Crawford's write-ups for CyLab Security Academy challenges, browsable by category and difficulty.">
 <link rel="icon" href="/MainPortfolioPage/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://zackcrawford.com/picoctf">
+<link rel="canonical" href="https://zackcrawford.com/ctf">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zack Crawford">
-<meta property="og:title" content="picoCTF Solves - Zack Crawford">
-<meta property="og:description" content="Zack Crawford's picoCTF challenge write-ups, browsable by category and difficulty.">
-<meta property="og:url" content="https://zackcrawford.com/picoctf">
+<meta property="og:title" content="CyLab Academy Solves - Zack Crawford">
+<meta property="og:description" content="Zack Crawford's write-ups for CyLab Security Academy challenges, browsable by category and difficulty.">
+<meta property="og:url" content="https://zackcrawford.com/ctf">
 <meta property="og:image" content="https://zackcrawford.com/MainPortfolioPage/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,15 +22,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/picoctf/css/pico.css?v=20261108v">
-<link rel="stylesheet" href="/picoctf/css/catview.css?v=20261108v">
+<link rel="stylesheet" href="/ctf/css/writeups.css?v=20261201a">
+<link rel="stylesheet" href="/ctf/css/catview.css?v=20261201a">
 <script>
   (function () {
     var d = document.documentElement;
     d.classList.add("js");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("rm");
     // returning from a category page zooms out of its shape: no loading screen
-    try { if (sessionStorage.getItem("pico-zoomout")) d.classList.add("zoomback"); } catch (e) { /* private mode */ }
+    try { if (sessionStorage.getItem("ctf-zoomout")) d.classList.add("zoomback"); } catch (e) { /* private mode */ }
   })();
 </script>
 <script type="importmap">
@@ -258,13 +258,13 @@ html.rm .chapter{min-height:auto;padding-top:80px;padding-bottom:80px}
 html.rm .rail{position:sticky;bottom:12px;transform:none;opacity:1;pointer-events:auto;margin:0 var(--gutter);width:max-content}
 </style>
 <!-- browsers that support it load these pages in the background on hover -->
-<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/picoctf/category*"}, "eagerness": "moderate"}]}</script>
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/ctf/category*"}, "eagerness": "moderate"}]}</script>
 <!-- loaded before the body so pages draw complete on their first frame -->
-<script src="/picoctf/data/picoctf-data.js?v=20261108v"></script>
-<script src="/picoctf/js/render.js?v=20261115a"></script>
-<script src="/picoctf/js/catview.js?v=20261108v"></script>
+<script src="/ctf/data/writeups-data.js?v=20261201a"></script>
+<script src="/ctf/js/render.js?v=20261201a"></script>
+<script src="/ctf/js/catview.js?v=20261201a"></script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin="anonymous">
-<link rel="modulepreload" href="/picoctf/js/particles.js?v=20261108v">
+<link rel="modulepreload" href="/ctf/js/particles.js?v=20261201a">
 </head>
 <body class="intro">
 <a class="skip" href="#main">Skip to content</a>
@@ -291,7 +291,7 @@ html.rm .rail{position:sticky;bottom:12px;transform:none;opacity:1;pointer-event
 <nav class="nav" aria-label="Primary">
   <a href="/">Portfolio</a>
   <span class="rule" aria-hidden="true"></span>
-  <a href="/picoctf" aria-current="page">picoCTF</a>
+  <a href="/ctf" aria-current="page">CyLab<span class="nav-long"> Academy</span></a>
   <span class="rule" aria-hidden="true"></span>
   <a href="/#contact">Contact</a>
 </nav>
@@ -327,10 +327,10 @@ html.rm .rail{position:sticky;bottom:12px;transform:none;opacity:1;pointer-event
     <div class="hero-copy">
       <p class="eyebrow">Write-ups &amp; walkthroughs</p>
       <h1 id="hero-title">
-        <span class="glitch" data-text="picoCTF">picoCTF</span>
+        <span class="glitch" data-text="CyLab Academy">CyLab Academy</span>
         <span class="glitch" data-text="Solves">Solves</span>
       </h1>
-      <p class="sub">Challenges from picoCTF, organized by category and difficulty, with the reasoning behind each flag.</p>
+      <p class="sub">Challenges from CyLab Security Academy, organized by category and difficulty, with the reasoning behind each flag.</p>
       <ul class="stats" id="stats"></ul>
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -360,10 +360,11 @@ html.rm .rail{position:sticky;bottom:12px;transform:none;opacity:1;pointer-event
   <span>&copy; 2026 Zack Crawford</span>
   <a href="/privacy">Privacy</a>
   <a href="/accessibility">Accessibility</a>
+  <span class="foot-note">CyLab Security Academy was called picoCTF until May 2026, which is why the flags start with picoCTF.</span>
 </footer>
 </div>
 
-<script src="/picoctf/js/palette.js?v=20261108v"></script>
+<script src="/ctf/js/palette.js?v=20261201a"></script>
 <script>
 (() => {
 "use strict";
@@ -558,7 +559,7 @@ const view = createCategoryView(document.getElementById("ov-app"), {
     if (!dive) return;
     dive.k = k;
     setRail(k);
-    document.title = `${category} - picoCTF Solves`;
+    document.title = `${category} - CyLab Academy Solves`;
     history.replaceState({ ov: true }, "", categoryUrl(category, difficulty));
   },
   onExit() { history.back(); },
@@ -608,7 +609,7 @@ function closeInPlace() {
   overlay.classList.remove("is-shown");
   root.classList.remove("ov-lock");
   document.body.classList.remove("ov-open");
-  document.title = "picoCTF Solves - Zack Crawford";
+  document.title = "CyLab Academy Solves - Zack Crawford";
   setTimeout(() => { overlay.hidden = true; }, 450);
   chapters[dive.k].querySelector("h2")?.setAttribute("tabindex", "-1");
   chapters[dive.k].querySelector("h2")?.focus({ preventScroll: true });
@@ -622,7 +623,7 @@ addEventListener("keydown", (e) => {
 // returning from another page restores the landing page; never leave it mid-flight
 addEventListener("pageshow", (e) => {
   let back = false;
-  try { back = sessionStorage.getItem("pico-from-solve") === "1"; sessionStorage.removeItem("pico-from-solve"); } catch (err) { /* private mode */ }
+  try { back = sessionStorage.getItem("ctf-from-solve") === "1"; sessionStorage.removeItem("ctf-from-solve"); } catch (err) { /* private mode */ }
   if (e.persisted && back && !overlay.hidden) {
     document.body.classList.add("from-solve");
     if (!("CSSViewTransitionRule" in window)) {
@@ -651,7 +652,7 @@ function runSearch() {
   if (!q) { results.hidden = true; results.innerHTML = ""; return; }
   const hits = SOLVES.filter((s) => [s.title, s.category, s.event, s.difficulty].join(" ").toLowerCase().includes(q)).slice(0, 10);
   results.innerHTML = hits.length
-    ? hits.map((s) => `<li><a href="/picoctf/solve?slug=${encodeURIComponent(s.slug)}">
+    ? hits.map((s) => `<li><a href="/ctf/solve?slug=${encodeURIComponent(s.slug)}">
         <span class="t">${escapeHtml(s.title)}</span>
         <span class="m">${escapeHtml(s.category)} &middot; ${s.difficulty}${isSolved(s) ? "" : " &middot; locked"}</span></a></li>`).join("")
     : `<li class="none">No challenges match &ldquo;${escapeHtml(input.value)}&rdquo;.</li>`;
@@ -821,10 +822,10 @@ if (reduced) {
   const loadT0 = performance.now();
   let introOn = false, introP = 0, introSpeed = 1, hurry = false, lastMs = 0;
   let seen = false;
-  try { seen = sessionStorage.getItem("pico-intro") === "1"; sessionStorage.setItem("pico-intro", "1"); } catch (e) { /* private mode */ }
+  try { seen = sessionStorage.getItem("ctf-intro") === "1"; sessionStorage.setItem("ctf-intro", "1"); } catch (e) { /* private mode */ }
   // coming back from a category page: start inside its shape and zoom out
   let zoomFrom = null;
-  try { zoomFrom = sessionStorage.getItem("pico-zoomout"); sessionStorage.removeItem("pico-zoomout"); } catch (e) { /* private mode */ }
+  try { zoomFrom = sessionStorage.getItem("ctf-zoomout"); sessionStorage.removeItem("ctf-zoomout"); } catch (e) { /* private mode */ }
   const zoomK = zoomFrom ? cats.findIndex((c) => categorySlug(c) === zoomFrom) : -1;
   const LOAD_MS = zoomK >= 0 ? 0 : seen ? 350 : 1400;
   if (seen) introSpeed = 2;
@@ -857,7 +858,7 @@ if (reduced) {
   }
   requestAnimationFrame(tickLoader);
 
-  import("/picoctf/js/particles.js?v=20261108v")
+  import("/ctf/js/particles.js?v=20261201a")
     .then((m) => m.createParticles(document.getElementById("scene"), {
       shapes, tints, orbit: true,
       start: zoomK >= 0 ? zoomK + 1 : 0,

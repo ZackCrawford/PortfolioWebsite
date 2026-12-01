@@ -1,5 +1,5 @@
-// Command menu for the picoCTF pages: Ctrl+K (or Cmd+K, or "/") opens a search
-// over every category and challenge. Loaded after data/picoctf-data.js and render.js.
+// Command menu for the CTF pages: Ctrl+K (or Cmd+K, or "/") opens a search
+// over every category and challenge. Loaded after data/writeups-data.js and render.js.
 
 (function () {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -16,7 +16,7 @@
       };
     }),
     ...SOLVES.map((s) => ({
-      kind: "Challenge", title: s.title, url: `/picoctf/solve?slug=${encodeURIComponent(s.slug)}`,
+      kind: "Challenge", title: s.title, url: `/ctf/solve?slug=${encodeURIComponent(s.slug)}`,
       color: (DIFFICULTY_META[s.difficulty] || {}).color, solved: isSolved(s),
       meta: `${s.category} · ${s.difficulty}`,
       hay: `${s.title} ${s.category} ${s.difficulty} ${s.event}`.toLowerCase(),

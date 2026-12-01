@@ -30,7 +30,7 @@
         <div class="empty" style="--tc:${color}" role="status">
           <p class="code">Slot empty &middot; 0 challenges</p>
           <h2>Nothing here yet</h2>
-          <p>No ${d.toLowerCase()} ${escapeHtml(cat)} challenges have been added. This tier fills in as new picoCTF problems are attempted.</p>
+          <p>No ${d.toLowerCase()} ${escapeHtml(cat)} challenges have been added. This tier fills in as new challenges are attempted.</p>
           <ul class="slots" aria-hidden="true">${placeholderSlots(3)}</ul>
           ${alts.length ? `<div class="alts">${alts.map((x) =>
             `<button class="btn-line" type="button" data-d="${x}">View ${x} (${grouped.get(cat).get(x).length}) <span class="arr" aria-hidden="true">&rarr;</span></button>`).join("")}</div>` : ""}
@@ -38,10 +38,10 @@
     }
     return `<ul class="grid">${items.map((s, i) => {
       const solved = isSolved(s);
-      return `<li style="--i:${i}"><a class="card ${solved ? "" : "is-locked"}" href="/picoctf/solve?slug=${encodeURIComponent(s.slug)}" style="--tc:${color};view-transition-name:vt-card-${s.slug}">
+      return `<li style="--i:${i}"><a class="card ${solved ? "" : "is-locked"}" href="/ctf/solve?slug=${encodeURIComponent(s.slug)}" style="--tc:${color};view-transition-name:vt-card-${s.slug}">
         <span class="cv-top"><span>${pad2(i + 1)}</span>${solved ? `<span class="badge done">&#10003; Write-up</span>` : `<span class="badge locked">&#9632; Locked</span>`}</span>
         <span class="t" style="view-transition-name:vt-${s.slug}">${escapeHtml(s.title)}</span>
-        <span class="e">${escapeHtml(s.event && s.event !== "N/A" ? s.event : "picoGym")}</span>
+        <span class="e">${escapeHtml(s.event && s.event !== "N/A" ? s.event : "Practice")}</span>
         <span class="cv-foot"><span class="go">${solved ? "Read write-up" : "View challenge"} &rarr;</span></span>
       </a></li>`;
     }).join("")}</ul>`;
@@ -54,7 +54,7 @@
     function render(focusTabs) {
       if (!category) {
         app.innerHTML = `<div class="notfound"><p class="eyebrow">Unknown category</p>
-          <h1>No such category</h1><p><a class="btn-line" href="/picoctf">All categories <span class="arr">&rarr;</span></a></p></div>`;
+          <h1>No such category</h1><p><a class="btn-line" href="/ctf">All categories <span class="arr">&rarr;</span></a></p></div>`;
         return;
       }
       const byDiff = grouped.get(category);

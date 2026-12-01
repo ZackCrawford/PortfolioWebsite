@@ -1,4 +1,4 @@
-/* Shared styles for the picoCTF Solves pages: landing, category, solve. */
+/* Shared styles for the CTF write-up pages: landing, category, solve. */
 :root{
   --bg:#05060a;
   --ink:#ece9f5;
@@ -131,6 +131,7 @@ html.rm .glitch::before,html.rm .glitch::after{display:none}
   font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 }
 .foot a{text-decoration:none}
+.foot-note{flex-basis:100%;text-align:center}
 .foot a:hover{color:var(--ink)}
 
 /* scroll-in */
@@ -167,6 +168,7 @@ body{font-variant-numeric:tabular-nums}
 @media (max-width:480px){
   .nav .rule{display:none}
   .nav a,.nav .cmdk-btn{padding:8px 9px}
+  .nav .nav-long{display:none}
 }
 @media (max-width:350px){
   .nav a,.nav .cmdk-btn{padding:8px 6px;letter-spacing:.03em;font-size:9.5px}

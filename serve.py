@@ -1,10 +1,10 @@
 """Local preview server for the whole site.
 
 Plain `python -m http.server` only shows the front page properly, because the
-site's clean URLs (/albums, /picoctf, /resume ...) only exist through the
-rewrites in vercel.json. This server applies those same rewrites, and tells the
-browser to re-check every file on each load, so a normal reload always shows
-your latest edits.
+site's clean URLs (/albums, /ctf, /resume ...) only exist through the
+rewrites in vercel.json. This server applies those same rewrites and redirects,
+and tells the browser to re-check every file on each load, so a normal reload
+always shows your latest edits.
 
     python3 serve.py            # this computer only:  http://localhost:8000/
     python3 serve.py --lan      # also your phone on the same Wi-Fi: http://<this PC's IP>:8000/
@@ -19,15 +19,34 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(next((a for a in sys.argv[1:] if a.isdigit()), 8000))
 LAN = "--lan" in sys.argv
 
-RULES = []
-for r in json.load(open(os.path.join(ROOT, "vercel.json")))["rewrites"]:
-    pat = "^" + r["source"] + "$"   # sources are plain paths with regex groups, as Vercel reads them
-    RULES.append((re.compile(pat), r["destination"].replace("$1", r"\1")))
+CONFIG = json.load(open(os.path.join(ROOT, "vercel.json")))
+
+
+def rules(key):
+    # sources are plain paths with regex groups, as Vercel reads them
+    return [(re.compile("^" + r["source"] + "$"), r["destination"].replace("$1", r"\1"))
+            for r in CONFIG.get(key, [])]
+
+
+RULES = rules("rewrites")
+REDIRECTS = rules("redirects")
 
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
+
+    def redirect(self):
+        # permanent redirects from vercel.json (Vercel sends 308 and keeps the query)
+        u = urlsplit(self.path)
+        for rx, dest in REDIRECTS:
+            if rx.match(u.path):
+                self.send_response(308)
+                self.send_header("Location", rx.sub(dest, u.path) + ("?" + u.query if u.query else ""))
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return True
+        return False
 
     def rewrite(self):
         u = urlsplit(self.path)
@@ -37,10 +56,14 @@ class Handler(SimpleHTTPRequestHandler):
                 break
 
     def do_GET(self):
+        if self.redirect():
+            return
         self.rewrite()
         super().do_GET()
 
     def do_HEAD(self):
+        if self.redirect():
+            return
         self.rewrite()
         super().do_HEAD()
 

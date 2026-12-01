@@ -1,5 +1,5 @@
-// Shared rendering helpers for the picoCTF Solves site.
-// Consumed by index.html and solve.html after data/picoctf-data.js loads.
+// Shared rendering helpers for the CTF write-up site.
+// Consumed by index.html and solve.html after data/writeups-data.js loads.
 
 const DIFFICULTY_ORDER = ["Easy", "Medium", "Hard"];
 
@@ -123,7 +123,7 @@ function categoryFromSlug(slug) {
 
 function categoryUrl(category, difficulty) {
   const d = difficulty ? `&d=${difficulty.toLowerCase()}` : "";
-  return `/picoctf/category?c=${categorySlug(category)}${d}`;
+  return `/ctf/category?c=${categorySlug(category)}${d}`;
 }
 
 // A challenge counts as solved once its write-up has been published.

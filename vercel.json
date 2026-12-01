@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/picoctf", "destination": "/ctf", "permanent": true },
+    { "source": "/picoctf/(.*)", "destination": "/ctf/$1", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/MainPortfolioPage/index.html" },
     { "source": "/resume", "destination": "/MainPortfolioPage/resume.html" },
@@ -11,10 +15,10 @@
     { "source": "/albums/review", "destination": "/AlbumReviewsWebsite/review.html" },
     { "source": "/albums/review/([a-z0-9-]+)", "destination": "/AlbumReviewsWebsite/review/$1.html" },
     { "source": "/albums/(.*)", "destination": "/AlbumReviewsWebsite/$1" },
-    { "source": "/picoctf", "destination": "/picoCTFSolvesWebsite/index.html" },
-    { "source": "/picoctf/solve", "destination": "/picoCTFSolvesWebsite/solve.html" },
-    { "source": "/picoctf/category", "destination": "/picoCTFSolvesWebsite/category.html" },
-    { "source": "/picoctf/(.*)", "destination": "/picoCTFSolvesWebsite/$1" }
+    { "source": "/ctf", "destination": "/CyLabWriteupsWebsite/index.html" },
+    { "source": "/ctf/solve", "destination": "/CyLabWriteupsWebsite/solve.html" },
+    { "source": "/ctf/category", "destination": "/CyLabWriteupsWebsite/category.html" },
+    { "source": "/ctf/(.*)", "destination": "/CyLabWriteupsWebsite/$1" }
   ],
   "headers": [
     {
@@ -51,7 +55,7 @@
       ]
     },
     {
-      "source": "/picoctf/:dir(js|css|data)/:file*",
+      "source": "/ctf/:dir(js|css|data)/:file*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -60,7 +64,7 @@
       ]
     },
     {
-      "source": "/picoctf",
+      "source": "/ctf",
       "headers": [
         {
           "key": "Cache-Control",
@@ -69,7 +73,7 @@
       ]
     },
     {
-      "source": "/picoctf/category",
+      "source": "/ctf/category",
       "headers": [
         {
           "key": "Cache-Control",
@@ -78,7 +82,7 @@
       ]
     },
     {
-      "source": "/picoctf/solve",
+      "source": "/ctf/solve",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,4 +1,4 @@
-// Particle cloud for the picoCTF pages. One set of points morphs between
+// Particle cloud for the CTF pages. One set of points morphs between
 // shapes (a flag, a globe, a padlock...) as the page asks for them. Between
 // two shapes the points scatter outward and regather, like dust re-forming.
 //
